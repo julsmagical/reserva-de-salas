@@ -158,7 +158,7 @@ Dado que existe la reserva de la base válida (sala 1, 2027-01-12, 09:00–10:00
 
 ## Cómo se comprueba
 
-- Pruebas en `tests/reservas-crear.test.js`, con un nombre por criterio y escenario:
+- Pruebas en `tests/reservas.test.js`: una prueba por criterio (`CA-01` … `CA-06`), y dentro de cada una, una subprueba por escenario:
   - `CA-01a crea una reserva válida y responde 201 con id 1`
   - `CA-01b la segunda reserva recibe id 2`
   - `CA-02a mismo horario en la misma sala responde 409`
