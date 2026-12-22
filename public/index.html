@@ -4,22 +4,104 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Reservas de salas</title>
-  <style>
-    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; color: #222; }
-    table { border-collapse: collapse; width: 100%; }
-    th, td { text-align: left; padding: .5rem; border-bottom: 1px solid #ddd; }
-    .error { color: #a00; }
-  </style>
+  <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-  <h1>Reservas de salas</h1>
-  <h2>Salas</h2>
-  <table>
-    <thead><tr><th>Sala</th><th>Capacidad</th><th>Piso</th></tr></thead>
-    <tbody id="salas"></tbody>
-  </table>
-  <p id="mensaje" role="status"></p>
-  <!-- Aquí va el formulario para reservar (función 4 de docs/requerimiento.md). -->
+  <div class="app">
+    <header class="barra">
+      <h1 class="barra__titulo">Reservas de salas</h1>
+      <p class="barra__subtitulo">lunes a viernes · 08:00 a 20:00 · bloques de 30 min · hasta 4 h · hasta 30 días antes</p>
+    </header>
+
+    <section id="seccion-salas" class="tarjeta" aria-labelledby="titulo-salas">
+      <header class="tarjeta__cabecera">
+        <h2 id="titulo-salas" class="tarjeta__titulo">Salas</h2>
+      </header>
+      <div class="tarjeta__cuerpo">
+        <ul id="salas" class="salas"></ul>
+        <p id="mensaje" class="alerta alerta--error" role="status"></p>
+      </div>
+    </section>
+
+    <div class="columnas">
+      <section id="seccion-reservar" class="tarjeta" aria-labelledby="titulo-reservar">
+        <header class="tarjeta__cabecera">
+          <h2 id="titulo-reservar" class="tarjeta__titulo">Reservar</h2>
+        </header>
+        <div class="tarjeta__cuerpo">
+          <form id="formulario-reserva" class="formulario" novalidate>
+            <div class="campo campo--ancho">
+              <label class="campo__etiqueta" for="salaId">Sala</label>
+              <select class="campo__control" id="salaId" name="salaId" aria-describedby="error-salaId">
+                <option value="">Elige una sala</option>
+              </select>
+              <p id="error-salaId" class="campo__error"></p>
+            </div>
+
+            <div class="campo">
+              <label class="campo__etiqueta" for="fecha">Fecha</label>
+              <input class="campo__control" id="fecha" name="fecha" type="date" aria-describedby="error-fecha">
+              <p id="error-fecha" class="campo__error"></p>
+            </div>
+
+            <div class="campo campo--par">
+              <div class="campo">
+                <label class="campo__etiqueta" for="horaInicio">Inicio</label>
+                <select class="campo__control" id="horaInicio" name="horaInicio" aria-describedby="error-horaInicio">
+                  <option value="">--:--</option>
+                </select>
+                <p id="error-horaInicio" class="campo__error"></p>
+              </div>
+              <div class="campo">
+                <label class="campo__etiqueta" for="horaFin">Fin</label>
+                <select class="campo__control" id="horaFin" name="horaFin" aria-describedby="error-horaFin">
+                  <option value="">--:--</option>
+                </select>
+                <p id="error-horaFin" class="campo__error"></p>
+              </div>
+            </div>
+
+            <div class="campo">
+              <label class="campo__etiqueta" for="nombre">Nombre</label>
+              <input class="campo__control" id="nombre" name="nombre" type="text" autocomplete="name" aria-describedby="error-nombre">
+              <p id="error-nombre" class="campo__error"></p>
+            </div>
+
+            <div class="campo">
+              <label class="campo__etiqueta" for="correo">Correo</label>
+              <input class="campo__control" id="correo" name="correo" type="email" autocomplete="email" aria-describedby="error-correo">
+              <p id="error-correo" class="campo__error"></p>
+            </div>
+
+            <div class="campo">
+              <label class="campo__etiqueta" for="asistentes">Asistentes</label>
+              <input class="campo__control" id="asistentes" name="asistentes" type="number" min="1" step="1" inputmode="numeric" aria-describedby="error-asistentes">
+              <p id="error-asistentes" class="campo__error"></p>
+            </div>
+
+            <div class="formulario__pie campo--ancho">
+              <p id="aviso" class="alerta alerta--error" role="alert"></p>
+              <button id="boton-reservar" class="boton boton--primario" type="submit">Reservar</button>
+            </div>
+          </form>
+
+          <p id="confirmacion" class="alerta alerta--exito" role="status"></p>
+        </div>
+      </section>
+
+      <section id="seccion-mis-reservas" class="tarjeta" aria-labelledby="titulo-mis-reservas">
+        <header class="tarjeta__cabecera">
+          <h2 id="titulo-mis-reservas" class="tarjeta__titulo">Mis reservas</h2>
+        </header>
+        <div class="tarjeta__cuerpo">
+          <p id="sin-reservas" class="vacio">Todavía no creaste reservas en esta sesión. Esta lista se vacía al recargar la página.</p>
+          <ol id="mis-reservas" class="lista"></ol>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="formulario.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
